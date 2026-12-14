@@ -1,0 +1,68 @@
+import { TextEdit, HorizontalBox, LineEdit, Button, RadioGroup, CheckBox } from "std-widgets.slint";
+export struct Tasks {
+    task: string,
+    is_done: bool,
+}
+export component AppWindow inherits Window {
+    width: 450px;
+    height: 700px;
+    default-font-size: 15px;
+    in-out property <[Tasks]> tasks: [];
+
+    callback add-tasks(string);
+    callback toggle-task(int);
+    callback delete-task(int);
+    Rectangle {
+    y: 45px;
+    Text {
+        text: "TO-DO";
+        font-size: 30px;
+        y: -33.5px;
+    }
+    HorizontalBox {
+        width: 350px;
+        height: 20px;
+        x: 0px;
+        y: 0px;
+        input := LineEdit {
+            font-size: 15px;
+            placeholder-text: "Work on a Rust project.";
+        }
+    }
+
+    Button {
+        primary: true;
+        text: "Add";
+        clicked => {
+            root.add-tasks(input.text);
+            input.text = ""
+        }
+        y: 25px;
+        x: 350px;
+    }
+
+    VerticalLayout {
+        x: 30px;
+        y: 90px;
+        width: 250px;
+        height: 300px;
+        spacing: 4px;
+        alignment: start;
+        for task[i] in root.tasks: HorizontalLayout {
+            CheckBox {
+            width: 200px;
+            height: 30px;
+
+                text: task.task;
+                checked: task.is-done;
+                toggled => {
+                    root.toggle-task(i);
+                }
+            }
+        }
+    }
+    }
+
+
+
+}
